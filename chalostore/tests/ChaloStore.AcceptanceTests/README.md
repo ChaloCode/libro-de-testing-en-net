@@ -1,37 +1,15 @@
-# ChaloStore.AcceptanceTests
+# Aceptación de ChaloStore
 
-Este proyecto implementa los escenarios BDD del libro utilizando **Reqnroll 3.3.x** y **Playwright 1.57.x** sobre **.NET 10**.
+Desde la [carpeta de la solución](../../README.md), compila e instala Chromium antes del primer recorrido. La suite prepara la aplicación y el catálogo de cada escenario. No inicies otro servidor.
 
-## Estructura del proyecto
-
-- `Features/`: archivos `.feature` con escenarios Gherkin.
-- `Steps/`: step definitions que implementan los pasos de los escenarios.
-- `Support/`: drivers y helpers para interactuar con la aplicación.
-
-## Dependencias principales
-
-| Paquete | Versión |
-|---------|---------|
-| Reqnroll | 3.3.2 |
-| Reqnroll.xUnit | 3.3.2 |
-| Microsoft.Playwright | 1.57.0 |
-| WireMock.Net | 1.18.0 |
-| FluentAssertions | 8.8.0 |
-
-## Cómo ejecutar
-
-```bash
-# Instalar navegadores de Playwright (solo la primera vez)
-pwsh bin/Debug/net10.0/playwright.ps1 install
-
-# Ejecutar pruebas
-dotnet test
+```powershell
+dotnet build ChaloStore.sln -c Release
+pwsh ./tests/ChaloStore.AcceptanceTests/bin/Release/net10.0/playwright.ps1 install chromium
+dotnet test tests/ChaloStore.AcceptanceTests -c Release
+dotnet test tests/ChaloStore.AcceptanceTests -c Release --filter "Category=lastUnit"
+dotnet test tests/ChaloStore.AcceptanceTests -c Release --filter "Category=ui"
 ```
 
-## Recomendaciones
+Escribe escenarios en [Checkout.feature](Features/Checkout.feature). Busca los enlaces de Reqnroll en `Steps/` y los controladores de API y navegador en `Support/`. El código derivado del archivo Gherkin se genera bajo `obj/` durante la compilación.
 
-1. Crear features en `Features/` con los escenarios de checkout de ChaloStore.
-2. Implementar los step definitions en `Steps/` reutilizando `CheckoutApiDriver`.
-3. Usar Playwright para automatizar la UI cuando sea necesario.
-
-> Este directorio mantiene la estructura esperada (`tests/ChaloStore.AcceptanceTests`) para que los comandos y rutas del libro funcionen.
+El caso `@ui` visita `/checkout` con Chromium. Si falta el ejecutable, repite la instalación con el script de la configuración que acabas de compilar. El caso `@lastUnit` comprueba la compra por API. Para diagnosticar rechazos, revisa la respuesta del proveedor simulado y los efectos en el pedido, el stock, el correo y el evento.

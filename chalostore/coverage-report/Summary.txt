@@ -1,0 +1,41 @@
+Summary
+  Generated on: 19/12/2026 - 10:44:27 p. m.
+  Coverage date: 19/12/2026 - 10:44:22 p. m. - 19/12/2026 - 10:44:26 p. m.
+  Parser: MultiReport (6x Cobertura)
+  Assemblies: 3
+  Classes: 15
+  Files: 8
+  Line coverage: 95.9%
+  Covered lines: 191
+  Uncovered lines: 8
+  Coverable lines: 199
+  Total lines: 367
+  Branch coverage: 89.5% (43 of 48)
+  Covered branches: 43
+  Total branches: 48
+  Method coverage: 96.9% (32 of 33)
+  Full method coverage: 87.8% (29 of 33)
+  Covered methods: 32
+  Fully covered methods: 29
+  Total methods: 33
+
+ChaloStore.Inventory                      97.4%
+  ChaloStore.Inventory.InventoryService   96.4%
+  ChaloStore.Inventory.PricingService      100%
+  ChaloStore.Inventory.ProductDto          100%
+  ChaloStore.Inventory.ServiceResult       100%
+
+ChaloStore.Orders                           84%
+  ChaloStore.Orders.ChaloStoreDbContext    100%
+  ChaloStore.Orders.CheckoutResult           0%
+  ChaloStore.Orders.CheckoutService       58.3%
+  ChaloStore.Orders.FakePaymentGateway     100%
+  ChaloStore.Orders.HttpPaymentGateway    93.3%
+  ChaloStore.Orders.Order                  100%
+  ChaloStore.Orders.PaymentResult          100%
+  ChaloStore.Orders.Product                100%
+
+ChaloStore.Web                             100%
+  FakeEmailService                         100%
+  FakeEventBus                             100%
+  Program                                  100%

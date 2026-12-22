@@ -32,7 +32,7 @@ public sealed class OrderEndpointTests : IAsyncLifetime
     {
         var order = new Order { ProductId = 1, CustomerEmail = "customer@test.com" };
 
-        var response = await _client.PostAsJsonAsync("/orders", order);
+        using var response = await _client.PostAsJsonAsync("/orders", order);
 
         response.EnsureSuccessStatusCode();
 
@@ -43,6 +43,30 @@ public sealed class OrderEndpointTests : IAsyncLifetime
 
         product!.Stock.Should().Be(99);
         storedOrder.Should().NotBeNull();
+    }
+
+    [Fact]
+    public async Task CreateOrder_LastUnit_ShouldRejectSecondOrder()
+    {
+        using (var scope = _factory.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<ChaloStoreDbContext>();
+            var product = await db.Products.FindAsync(1);
+            product!.Stock = 1;
+            await db.SaveChangesAsync();
+        }
+
+        var order = new Order { ProductId = 1, CustomerEmail = "last@example.com" };
+        using var first = await _client.PostAsJsonAsync("/orders", order);
+        using var second = await _client.PostAsJsonAsync("/orders", order);
+
+        first.StatusCode.Should().Be(System.Net.HttpStatusCode.OK);
+        second.StatusCode.Should().Be(System.Net.HttpStatusCode.BadRequest);
+        (await second.Content.ReadAsStringAsync()).Should().Be("Product not available");
+        using var check = _factory.Services.CreateScope();
+        var stored = check.ServiceProvider.GetRequiredService<ChaloStoreDbContext>();
+        (await stored.Products.SingleAsync(p => p.Id == 1)).Stock.Should().Be(0);
+        (await stored.Orders.SingleAsync()).CustomerEmail.Should().Be(order.CustomerEmail);
     }
 
     private async Task SeedDatabaseAsync()

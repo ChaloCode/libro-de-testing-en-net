@@ -1,5 +1,4 @@
 using ChaloStore.AcceptanceTests.Support;
-using FluentAssertions;
 using Reqnroll;
 
 namespace ChaloStore.AcceptanceTests.Steps;
@@ -43,8 +42,7 @@ public sealed class CheckoutUiSteps
     [Then("the UI should show {string}")]
     public async Task ThenTheUiShouldShow(string expectedText)
     {
-        var result = await GetUiDriver().GetResultAsync();
-        result.Should().Contain(expectedText);
+        await GetUiDriver().ExpectResultAsync(expectedText);
     }
 
     private CheckoutApiDriver GetApiDriver()
@@ -67,4 +65,3 @@ public sealed class CheckoutUiSteps
         throw new InvalidOperationException("UI driver not initialized for this scenario.");
     }
 }
-

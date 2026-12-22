@@ -52,7 +52,6 @@ app.MapGet("/checkout", async context =>
   <head>
     <meta charset="utf-8" />
     <title>ChaloStore Checkout</title>
-    <base href="http://chalostore.test/">
     <style>
       body { font-family: system-ui, sans-serif; margin: 2rem auto; max-width: 480px; }
       form { display: grid; gap: 1rem; margin-bottom: 1.5rem; }

@@ -13,6 +13,16 @@ Feature: Checkout API
     And an order confirmation email should be sent to "customer@test.com"
     And an order created event should be published for product 1
 
+  @lastUnit
+  Scenario: Selling the last unit
+    Given the catalog has product 1 with sku "SKU-001" and stock 1
+    When the customer places an order for product 1 with email "customer@test.com"
+    Then the API should respond with status 200
+    And the stored order for product 1 should exist
+    And the product 1 should have stock 0
+    And an order confirmation email should be sent to "customer@test.com"
+    And an order created event should be published for product 1
+
   Scenario: Rejecting checkout when product is unavailable
     Given the catalog has product 2 with sku "SKU-002" and stock 0
     When the customer places an order for product 2 with email "customer@test.com"
@@ -30,6 +40,8 @@ Feature: Checkout API
     When the customer places an order for product 3 with email "customer@test.com"
     Then the API should respond with status 503
     And the response body should be "Payment rejected"
+    And the product 3 should have stock 1
+    And no order or notification should exist for product 3
 
   @ui
   Scenario: Completing checkout from the web UI

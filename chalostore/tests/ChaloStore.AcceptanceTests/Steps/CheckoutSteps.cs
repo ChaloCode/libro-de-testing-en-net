@@ -102,6 +102,15 @@ public sealed class CheckoutSteps
             "the event bus should receive a notification for the created order");
     }
 
+    [Then("no order or notification should exist for product {int}")]
+    public async Task ThenNothingWasCommitted(int productId)
+    {
+        var driver = GetApiDriver();
+        (await driver.FindOrderAsync(productId)).Should().BeNull();
+        driver.EmailMessages.Should().BeEmpty();
+        driver.PublishedEvents.Should().BeEmpty();
+    }
+
     private CheckoutApiDriver GetApiDriver()
     {
         if (_scenarioContext.TryGetValue(ApiDriverKey, out var value) && value is CheckoutApiDriver driver)

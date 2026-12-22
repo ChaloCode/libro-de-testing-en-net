@@ -3,7 +3,6 @@ using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
-using System.Net.Http.Json;
 
 namespace ChaloStore.AcceptanceTests.Support;
 
@@ -41,12 +40,6 @@ internal sealed class ChaloStoreApplication : WebApplicationFactory<Program>
                 return new HttpPaymentGateway(httpClientFactory.CreateClient("Payments"));
             });
 
-            using var scope = services.BuildServiceProvider().CreateScope();
-            var db = scope.ServiceProvider.GetRequiredService<ChaloStoreDbContext>();
-            db.Database.EnsureCreated();
-            db.Products.RemoveRange(db.Products);
-            db.Orders.RemoveRange(db.Orders);
-            db.SaveChanges();
         });
     }
 
@@ -121,40 +114,4 @@ internal sealed class ChaloStoreApplication : WebApplicationFactory<Program>
 
         public void Reset() => _orders.Clear();
     }
-
-    private sealed class HttpPaymentGateway : IPaymentGateway
-    {
-        private readonly HttpClient _client;
-
-        public HttpPaymentGateway(HttpClient client)
-        {
-            _client = client;
-        }
-
-        public async Task<PaymentResult> ChargeAsync(Order order)
-        {
-            var payload = new
-            {
-                order.ProductId,
-                order.CustomerEmail
-            };
-
-            try
-            {
-                var response = await _client.PostAsJsonAsync("/payments", payload);
-                if (response.IsSuccessStatusCode)
-                {
-                    return PaymentResult.Ok();
-                }
-
-                var message = await response.Content.ReadAsStringAsync();
-                return PaymentResult.Fail(string.IsNullOrWhiteSpace(message) ? "Payment rejected" : message);
-            }
-            catch (Exception ex)
-            {
-                return PaymentResult.Fail(ex.Message);
-            }
-        }
-    }
 }
-

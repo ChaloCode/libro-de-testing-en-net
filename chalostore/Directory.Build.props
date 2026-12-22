@@ -1,0 +1,5 @@
+<Project>
+  <PropertyGroup>
+    <FluentAssertionsSkill>false</FluentAssertionsSkill>
+  </PropertyGroup>
+</Project>

@@ -18,6 +18,7 @@ internal sealed class CheckoutApiDriver : IAsyncDisposable
     public CheckoutApiDriver()
     {
         _application = new ChaloStoreApplication(new Uri(_wireMockServer.Urls[0]));
+        _application.UseKestrel(0);
         _client = _application.CreateClient();
     }
 
@@ -82,6 +83,7 @@ internal sealed class CheckoutApiDriver : IAsyncDisposable
             CustomerEmail = customerEmail
         };
 
+        _response?.Dispose();
         _response = await _client.PostAsJsonAsync("/orders", order);
         _responseBody = await _response.Content.ReadAsStringAsync();
 
@@ -101,9 +103,6 @@ internal sealed class CheckoutApiDriver : IAsyncDisposable
     public async Task<Product?> FindProductAsync(int productId) =>
         await _application.GetProductAsync(productId);
 
-    public async Task<string> GetCheckoutPageAsync() =>
-        await _client.GetStringAsync("/checkout");
-
     public ValueTask DisposeAsync()
     {
         _response?.Dispose();
@@ -113,4 +112,3 @@ internal sealed class CheckoutApiDriver : IAsyncDisposable
         return ValueTask.CompletedTask;
     }
 }
-

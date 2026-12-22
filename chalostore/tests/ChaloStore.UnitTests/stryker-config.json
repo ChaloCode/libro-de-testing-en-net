@@ -1,0 +1,18 @@
+{
+  "stryker-config": {
+    "project": "ChaloStore.Inventory.csproj",
+    "mutate": [
+      "**/PricingService.cs"
+    ],
+    "reporters": [
+      "progress",
+      "html",
+      "json"
+    ],
+    "thresholds": {
+      "high": 85,
+      "low": 70,
+      "break": 0
+    }
+  }
+}

@@ -31,4 +31,4 @@ dotnet test tests/ChaloStore.IntegrationTests --no-build
 dotnet test tests/ChaloStore.AcceptanceTests --no-build --filter "Category!=ui"
 ```
 
-The last command deliberately excludes the browser. Also run the UI scenario before publishing a form change. The [acceptance guide](03-pruebas-de-aceptacion.md) links to the Chromium setup steps.
+The last command deliberately excludes the browser. Also run the UI scenario before publishing a form change. The [acceptance guide](03-acceptance-testing.md) links to the Chromium setup steps.

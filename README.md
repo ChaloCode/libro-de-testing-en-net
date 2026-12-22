@@ -12,77 +12,104 @@ En estas páginas encontrarás un recorrido práctico, desde los fundamentos has
 
 <a href="https://www.autoreseditores.com/libro/32702/gonzalo-j-perez/testing-en-net.html" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--large">Comprar en Colombia</a>
 
-# Documentación de Ejemplos por Capítulo
+---
 
-Esta carpeta contiene documentación detallada que relaciona los ejemplos de código con cada capítulo del libro **"Testing en .NET"**.
+## Español
 
-## Propósito
+### Laboratorios y documentación
 
-Cada documento explica:
+Este repositorio contiene los laboratorios prácticos y el código de ejemplo del libro **Testing en .NET**.
 
-- Qué código corresponde al capítulo
-- Cómo ejecutar los ejemplos
-- Consideraciones técnicas y dependencias
-- Relación directa con el contenido del libro
+- Consulta el [índice de laboratorios](docs/es/README.md).
+- Prepara la solución siguiendo la [guía de ChaloStore](chalostore/README.md).
+- Explora los perfiles de agentes y los ejercicios de [IA aplicada a testing](docs/es/10-futuro-es-hoy.md).
 
-## Índice de Documentos
+### Capítulos
 
-| Capítulo | Documento | Tema |
-|----------|-----------|------|
-| I | [01-pruebas-unitarias.md](docs/01-pruebas-unitarias.md) | Pruebas unitarias con xUnit, NSubstitute y FluentAssertions |
-| II | [02-pruebas-de-integracion.md](docs/02-pruebas-de-integracion.md) | Pruebas de integración con WebApplicationFactory |
-| III | [03-pruebas-de-aceptacion.md](docs/03-pruebas-de-aceptacion.md) | Pruebas de aceptación con Reqnroll y Playwright |
-| IV | [04-piramide-de-testing.md](docs/04-piramide-de-testing.md) | Pirámide de testing y distribución de suites |
-| V | [05-code-coverage.md](docs/05-code-coverage.md) | Cobertura de código con Coverlet |
-| VI | [06-mutation-testing.md](docs/06-mutation-testing.md) | Mutation testing con Stryker.NET |
-| VII | [07-contract-testing.md](docs/07-contract-testing.md) | Contract testing con PactNet |
-| VIII | [08-test-driven-development.md](docs/08-test-driven-development.md) | Test-Driven Development (TDD) |
-| IX | [09-behavior-driven-development.md](docs/09-behavior-driven-development.md) | Behavior-Driven Development (BDD) |
-| X | [10-futuro-es-hoy.md](docs/10-futuro-es-hoy.md) | IA aplicada a testing |
+| Capítulo | Laboratorio |
+|----------|-------------|
+| I | [Pruebas unitarias](docs/es/01-pruebas-unitarias.md) |
+| II | [Pruebas de integración](docs/es/02-pruebas-de-integracion.md) |
+| III | [Pruebas de aceptación](docs/es/03-pruebas-de-aceptacion.md) |
+| IV | [Pirámide de pruebas](docs/es/04-piramide-de-testing.md) |
+| V | [Cobertura de código](docs/es/05-code-coverage.md) |
+| VI | [Pruebas de mutación](docs/es/06-mutation-testing.md) |
+| VII | [Pruebas de contrato](docs/es/07-contract-testing.md) |
+| VIII | [Desarrollo guiado por pruebas](docs/es/08-test-driven-development.md) |
+| IX | [Desarrollo guiado por comportamiento](docs/es/09-behavior-driven-development.md) |
+| X | [Agentes independientes de pruebas](docs/es/10-futuro-es-hoy.md) |
 
-## Estructura del Proyecto
+### Requisitos
 
-```
-libro-de-testing-en-net/
-├── docs/                    # Documentación por capítulo
-│   ├── 01-pruebas-unitarias.md
-│   ├── 02-pruebas-de-integracion.md
-│   ├── 03-pruebas-de-aceptacion.md
-│   ├── 04-piramide-de-testing.md
-│   ├── 05-code-coverage.md
-│   ├── 06-mutation-testing.md
-│   ├── 07-contract-testing.md
-│   ├── 08-test-driven-development.md
-│   ├── 09-behavior-driven-development.md
-│   └── 10-futuro-es-hoy.md
-└── chalostore/              # Código de ejemplo
-    ├── src/
-    │   ├── ChaloStore.Inventory/
-    │   ├── ChaloStore.Orders/
-    │   └── ChaloStore.Web/
-    ├── tests/
-    │   ├── ChaloStore.UnitTests/
-    │   ├── ChaloStore.IntegrationTests/
-    │   └── ChaloStore.AcceptanceTests/
-    ├── contracts/
-    └── infra/
-```
+- **.NET 10 SDK** 10.0.2 o superior.
+- PowerShell para instalar el navegador de Playwright.
+- Conexión a NuGet durante la restauración inicial.
 
-## Requisitos
+### Ejecución rápida
 
-- **.NET 10 SDK** (versión 10.0.2 o superior)
-- Para pruebas de aceptación: `playwright install`
-
-## Ejecución Rápida
-
-```bash
+```powershell
 cd chalostore
 
+dotnet tool restore
+dotnet build ChaloStore.sln -c Release
+pwsh ./tests/ChaloStore.AcceptanceTests/bin/Release/net10.0/playwright.ps1 install chromium
+
 # Todas las pruebas
-dotnet test
+dotnet test ChaloStore.sln -c Release --no-build
 
 # Por suite específica
-dotnet test tests/ChaloStore.UnitTests
-dotnet test tests/ChaloStore.IntegrationTests
-dotnet test tests/ChaloStore.AcceptanceTests
+dotnet test tests/ChaloStore.UnitTests -c Release --no-build
+dotnet test tests/ChaloStore.IntegrationTests -c Release --no-build
+dotnet test tests/ChaloStore.AcceptanceTests -c Release --no-build
+```
+
+---
+
+## English
+
+### Labs and documentation
+
+This repository contains the practical labs and sample code for the book **Testing in .NET**.
+
+- View the [lab index](docs/en/README.md).
+- Prepare the solution using the [ChaloStore setup guide](chalostore/README.en.md).
+- Explore agent profiles and exercises for [AI applied to testing](docs/en/10-futuro-es-hoy.md).
+
+### Chapters
+
+| Chapter | Lab |
+|---------|-----|
+| I | [Unit testing](docs/en/01-pruebas-unitarias.md) |
+| II | [Integration testing](docs/en/02-pruebas-de-integracion.md) |
+| III | [Acceptance testing](docs/en/03-pruebas-de-aceptacion.md) |
+| IV | [Testing pyramid](docs/en/04-piramide-de-testing.md) |
+| V | [Code coverage](docs/en/05-code-coverage.md) |
+| VI | [Mutation testing](docs/en/06-mutation-testing.md) |
+| VII | [Contract testing](docs/en/07-contract-testing.md) |
+| VIII | [Test-driven development](docs/en/08-test-driven-development.md) |
+| IX | [Behavior-driven development](docs/en/09-behavior-driven-development.md) |
+| X | [Independent testing agents](docs/en/10-futuro-es-hoy.md) |
+
+### Requirements
+
+- **.NET 10 SDK** 10.0.2 or later.
+- PowerShell to install the Playwright browser.
+- NuGet access during the initial restore.
+
+### Quick start
+
+```powershell
+cd chalostore
+
+dotnet tool restore
+dotnet build ChaloStore.sln -c Release
+pwsh ./tests/ChaloStore.AcceptanceTests/bin/Release/net10.0/playwright.ps1 install chromium
+
+# Run all tests
+dotnet test ChaloStore.sln -c Release --no-build
+
+# Run a specific suite
+dotnet test tests/ChaloStore.UnitTests -c Release --no-build
+dotnet test tests/ChaloStore.IntegrationTests -c Release --no-build
+dotnet test tests/ChaloStore.AcceptanceTests -c Release --no-build
 ```

@@ -1,16 +1,17 @@
-[![Portada del libro Testing en .NET](https://m.media-amazon.com/images/I/61QO+j1vbKL._SY466_.jpg)](https://a.co/d/eY75l4q)
+<a href="https://a.co/d/09KVTxpT"><img src="img/portada-testing-dotnet.png" alt="Portada del libro Testing en .NET" width="300"></a>
 
-> El libro **Testing en .NET** ya está disponible.
+> La segunda edición de **Testing en .NET** ya está disponible, exclusivamente en Amazon, en español e inglés.
 
 No es otro libro de testing lleno de recetas mágicas: es una guía pensada para programadores que quieren tocar código sin miedo.
 
 En estas páginas encontrarás un recorrido práctico, desde los fundamentos hasta técnicas avanzadas de testing en .NET, con ejemplos reales, criterios de diseño, TDD, BDD y automatización aplicada al día a día de equipos de desarrollo. El foco no está en la herramienta, sino en cómo pensar y diseñar pruebas que generen confianza, sean rápidas y se mantengan en el tiempo.
 
-<a href="https://a.co/d/eY75l4q" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--large">Comprar en Amazon</a>
+> The second edition of **Testing in .NET** is now available exclusively on Amazon, in Spanish and English.
 
-*Opción recomendada para **Colombia** o LATAM*
+This is a practical guide for developers who want to change code with confidence. It covers testing fundamentals and advanced .NET techniques, with real-world examples, design principles, TDD, BDD, and automation. The focus is on designing reliable, fast, and maintainable tests.
 
-<a href="https://www.autoreseditores.com/libro/32702/gonzalo-j-perez/testing-en-net.html" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--large">Comprar en Colombia</a>
+- [Comprar la segunda edición en español en Amazon](https://a.co/d/09KVTxpT)
+- [Buy the second edition in English on Amazon](https://a.co/d/0imTcJX8)
 
 ---
 
